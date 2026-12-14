@@ -36,9 +36,11 @@ Func<string, string> subtract = report =>
 
 Func<string, string> normalize = report => report.ToLowerInvariant().Trim();
 
-Func<string, string> pipeline = report => subtract(normalize(ReportSender.FormatAsMarkdown(report)));
+// Func<string, string> pipeline = report => subtract(normalize(ReportSender.FormatAsMarkdown(report)));
 
-
+Func<string, string> pipeline = subtract
+    .Then(normalize)
+    .Then(ReportSender.FormatAsMarkdown);
 
 // Predicate<string> = Func<string, bool> - to typ opisujący sygnaturę metody zwracającej wartość logiczną
 
