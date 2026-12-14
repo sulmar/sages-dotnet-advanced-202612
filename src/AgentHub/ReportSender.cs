@@ -1,9 +1,7 @@
 namespace AgentHub;
 
 public class ReportSender
-{
-    public delegate string Format(string report);
-
+{    
     public static void DeliverySMS(string report)
     {
         "Delivering by SMS".WriteLine(MessageType.Info);
@@ -34,7 +32,7 @@ public class ReportSender
         "Delivering by Teams".WriteLine(MessageType.Info);
     }
 
-    public void Send(string report, Action<string> deliveryMethod, Format format)
+    public void Send(string report, Action<string> deliveryMethod, Func<string, string> format)
     {
         "Sending report...".WriteLine(MessageType.Started);
 
