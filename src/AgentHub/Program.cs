@@ -15,7 +15,7 @@ var report = "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsług
 
 $"Prompt: {prompt}".WriteLine(MessageType.Info);
 
-reportSender.Send(report, ReportSender.DeliveryTeams);
+reportSender.Send(report, ReportSender.DeliveryTeams, ReportSender.FormatAsMarkdown);
 
 "Doing other work...".WriteLine(MessageType.Progress);
 

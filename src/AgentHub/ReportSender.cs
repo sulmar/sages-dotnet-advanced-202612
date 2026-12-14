@@ -2,9 +2,26 @@ namespace AgentHub;
 
 public class ReportSender
 {
+    public delegate string Format(string report);
+
     public static void DeliverySMS(string report)
     {
         "Delivering by SMS".WriteLine(MessageType.Info);
+    }
+
+    public static string FormatAsText(string report)
+    {
+        return report;
+    }
+
+    public static string FormatAsHtml(string report)
+    {
+        return $"<html><body><h1>Report</h1><p>{report}</p></body></html>";
+    }
+
+    public static string FormatAsMarkdown(string report)
+    {
+        return $"**Report:** {report}";
     }
 
     public static void DeliveryEmail(string report)
@@ -17,7 +34,7 @@ public class ReportSender
         "Delivering by Teams".WriteLine(MessageType.Info);
     }
 
-    public void Send(string report, Action<string> deliveryMethod)
+    public void Send(string report, Action<string> deliveryMethod, Format format)
     {
         "Sending report...".WriteLine(MessageType.Started);
 
@@ -28,8 +45,10 @@ public class ReportSender
        // if (deliveryMethod!=null)
        //     deliveryMethod(report); // wersja skrócona wywołania delegata
 
-        deliveryMethod?.Invoke(report); // wersja skrócona wywołania delegata
+        var formattedReport = format(report);
 
-        $"Report sent: {report}".WriteLine(MessageType.Success);
+        deliveryMethod?.Invoke(formattedReport); // wersja skrócona wywołania delegata
+
+        $"Report sent: {formattedReport}".WriteLine(MessageType.Success);
     }
 }
