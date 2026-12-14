@@ -17,13 +17,23 @@ public class ReportAgent
         return "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsługi klienta.";
     }
 
-    public async Task<string> GenerateAsync(string prompt, IProgress<int>? progress = null)
+    public async Task<string> GenerateAsync(string prompt, CancellationToken token = default, IProgress<int>? progress = null)
     {
         $"Generating report for prompt: {prompt}".WriteLine(MessageType.Started);
 
         for (int percent = 0; percent <= 100; percent += 20)
         {
-            await Task.Delay(TimeSpan.FromSeconds(1));
+            if (token.IsCancellationRequested)
+            {
+                "Report generation cancelled.".WriteLine(MessageType.Cancelled);
+
+                throw new OperationCanceledException();
+                
+               // token.ThrowIfCancellationRequested();
+                
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(3));
            
             progress?.Report(percent);
         }

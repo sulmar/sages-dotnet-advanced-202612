@@ -60,35 +60,56 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
+CancellationTokenSource cts = new CancellationTokenSource();
+
 var progress = new Progress<int>(percent => $"Generating report... ({percent}%)".WriteLine(MessageType.Diagnostic));
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, progress);
 
-"next job".WriteLine(MessageType.Success);
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, cts.Token, progress);
 
-string report = await reportTask;
-
-if (isValid(report))
+Console.CancelKeyPress += (sender, e) =>
 {
-    // thread1.Start(); 
-    // sendTask.Start(); // Uruchamia zadanie w tle, które wykonuje metodę Send
+    e.Cancel = true; // Zapobiega zamknięciu aplikacji po naciśnięciu Ctrl+C
+    cts.Cancel();
+    "Cancellation requested.".WriteLine(MessageType.Cancelled);
+};
 
-    // Utworzenie i uruchomienie zadania w tle, które wykonuje metodę Send z użyciem fabryki zadań (Task.Factory.StartNew) z opcją TaskCreationOptions.LongRunning, co sugeruje, że zadanie może być długotrwałe i może wymagać dedykowanego wątku.
-    // Task sendTask = Task.Factory.StartNew(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4)), TaskCreationOptions.LongRunning);
 
-    // Utworzenie i uruchomienie zadania w tle, które wykonuje metodę Send z użyciem Task.Run, co jest wygodnym sposobem na uruchamianie krótkotrwałych zadań w tle.
+try
+{
+    string report = await reportTask;
 
-    await reportSender.SendAsync(report, delivery, pipeline, TimeSpan.FromSeconds(4)); // Tworzy i uruchamia zadanie w tle, które wykonuje metodę Send
+    if (isValid(report))
+    {
+        // thread1.Start(); 
+        // sendTask.Start(); // Uruchamia zadanie w tle, które wykonuje metodę Send
 
-    "Doing other work...".WriteLine(MessageType.Progress);
+        // Utworzenie i uruchomienie zadania w tle, które wykonuje metodę Send z użyciem fabryki zadań (Task.Factory.StartNew) z opcją TaskCreationOptions.LongRunning, co sugeruje, że zadanie może być długotrwałe i może wymagać dedykowanego wątku.
+        // Task sendTask = Task.Factory.StartNew(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4)), TaskCreationOptions.LongRunning);
 
-    await Task.Delay(TimeSpan.FromSeconds(3));
+        // Utworzenie i uruchomienie zadania w tle, które wykonuje metodę Send z użyciem Task.Run, co jest wygodnym sposobem na uruchamianie krótkotrwałych zadań w tle.
 
-    /// await sendTask; // Czeka na zakończenie zadania w tle, które wykonuje metodę Send
+        await reportSender.SendAsync(report, delivery, pipeline, TimeSpan.FromSeconds(4)); // Tworzy i uruchamia zadanie w tle, które wykonuje metodę Send
+
+        "Doing other work...".WriteLine(MessageType.Progress);
+
+        await Task.Delay(TimeSpan.FromSeconds(3));
+
+        /// await sendTask; // Czeka na zakończenie zadania w tle, które wykonuje metodę Send
+    }
+    else
+    {
+        "Report is invalid. Sending cancelled.".WriteLine(MessageType.Error);
+    }
 }
-else
+catch (OperationCanceledException)
 {
-    "Report is invalid. Sending cancelled.".WriteLine(MessageType.Error);
+    "Operation was cancelled.".WriteLine(MessageType.Cancelled);
+}
+
+finally
+{
+    cts.Dispose();
 }
 
 
