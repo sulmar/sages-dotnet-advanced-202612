@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Net.Http.Headers;
 using AgentHub;
 
 //ConsoleExtensions.Legend();
@@ -6,10 +7,10 @@ using AgentHub;
 var stopwatch = Stopwatch.StartNew();
 
 var reportSender = new ReportSender();
+var reportAgent = new ReportAgent();
 
 var prompt = "Czy warto wdrożyć sztuczną inteligencję w dziale obsługi klienta?";
 
-var report = "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsługi klienta.";
 
 "Application started.".WriteLine(MessageType.Info);
 
@@ -59,7 +60,11 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
+Task<string> reportTask = reportAgent.GenerateAsync(prompt);
 
+"next job".WriteLine(MessageType.Success);
+
+string report = await reportTask;
 
 if (isValid(report))
 {
