@@ -71,13 +71,13 @@ if (isValid(report))
 
     // Utworzenie i uruchomienie zadania w tle, które wykonuje metodę Send z użyciem Task.Run, co jest wygodnym sposobem na uruchamianie krótkotrwałych zadań w tle.
 
-    Task sendTask = reportSender.SendAsync(report, delivery, pipeline, TimeSpan.FromSeconds(4)); // Tworzy i uruchamia zadanie w tle, które wykonuje metodę Send
+    await reportSender.SendAsync(report, delivery, pipeline, TimeSpan.FromSeconds(4)); // Tworzy i uruchamia zadanie w tle, które wykonuje metodę Send
 
     "Doing other work...".WriteLine(MessageType.Progress);
 
     await Task.Delay(TimeSpan.FromSeconds(3));
 
-    await sendTask; // Czeka na zakończenie zadania w tle, które wykonuje metodę Send
+    /// await sendTask; // Czeka na zakończenie zadania w tle, które wykonuje metodę Send
 }
 else
 {
