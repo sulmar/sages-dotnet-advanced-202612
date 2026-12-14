@@ -22,10 +22,7 @@ public class ReportSender
         return $"**Report:** {report}";
     }
 
-    public static void DeliveryEmail(string report)
-    {
-        "Delivering by Email".WriteLine(MessageType.Info);
-    }
+   
 
     public static void DeliveryTeams(string report)
     {

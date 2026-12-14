@@ -15,7 +15,15 @@ var report = "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsług
 
 $"Prompt: {prompt}".WriteLine(MessageType.Info);
 
-reportSender.Send(report, ReportSender.DeliveryTeams, ReportSender.FormatAsMarkdown);
+// Action<string> delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
+var delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
+
+// Wyrażenie lambda w przypadku więcej niż jednej instrukcji wymaga użycia nawiasów klamrowych
+reportSender.Send(report, delivery, report =>
+{
+    if (report.Length <= 30) return report;
+    return report.Substring(0, 30) + "...";
+});
 
 "Doing other work...".WriteLine(MessageType.Progress);
 
