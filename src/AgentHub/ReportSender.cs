@@ -1,33 +1,16 @@
 namespace AgentHub;
 
 public class ReportSender
-{    
-    public static void DeliverySMS(string report)
-    {
-        "Delivering by SMS".WriteLine(MessageType.Info);
-    }
+{
+    public static void DeliverySMS(string report) => "Delivering by SMS".WriteLine(MessageType.Info);
 
-    public static string FormatAsText(string report)
-    {
-        return report;
-    }
+    public static string FormatAsText(string report) => report;
 
-    public static string FormatAsHtml(string report)
-    {
-        return $"<html><body><h1>Report</h1><p>{report}</p></body></html>";
-    }
+    public static string FormatAsHtml(string report) => $"<html><body><h1>Report</h1><p>{report}</p></body></html>";
 
-    public static string FormatAsMarkdown(string report)
-    {
-        return $"**Report:** {report}";
-    }
+    public static string FormatAsMarkdown(string report) => $"**Report:** {report}";
 
-   
-
-    public static void DeliveryTeams(string report)
-    {
-        "Delivering by Teams".WriteLine(MessageType.Info);
-    }
+    public static void DeliveryTeams(string report) => "Delivering by Teams".WriteLine(MessageType.Info);
 
     public void Send(string report, Action<string> deliveryMethod, Func<string, string> format)
     {

@@ -18,12 +18,25 @@ $"Prompt: {prompt}".WriteLine(MessageType.Info);
 // Action<string> delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
 var delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
 
-// Wyrażenie lambda w przypadku więcej niż jednej instrukcji wymaga użycia nawiasów klamrowych
-reportSender.Send(report, delivery, report =>
+Predicate<string> isValid = text =>
+    !string.IsNullOrWhiteSpace(text) 
+    && text.Length <= 500 
+    && text.Contains("Rekomendujemy", StringComparison.OrdinalIgnoreCase);
+
+if (isValid(report))
 {
-    if (report.Length <= 30) return report;
-    return report.Substring(0, 30) + "...";
-});
+    // Wyrażenie lambda w przypadku więcej niż jednej instrukcji wymaga użycia nawiasów klamrowych
+    reportSender.Send(report, delivery, report =>
+    {
+        if (report.Length <= 30) return report;
+        return report.Substring(0, 30) + "...";
+    });
+}
+else
+{
+    "Report is invalid. Sending cancelled.".WriteLine(MessageType.Error);
+}
+
 
 "Doing other work...".WriteLine(MessageType.Progress);
 
