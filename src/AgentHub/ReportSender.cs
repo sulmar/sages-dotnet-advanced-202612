@@ -60,27 +60,8 @@ public class ReportSender
         _reportSent?.Invoke(this, new ReportSentEventArgs(formattedReport, DateTime.Now, stopwatch.Elapsed));
     }
 
-    public void SendAsync(string report, Action<string> deliveryMethod, Func<string, string> format, TimeSpan duration)
+    public Task SendAsync(string report, Action<string> deliveryMethod, Func<string, string> format, TimeSpan duration)
     {
-        var stopwatch = Stopwatch.StartNew();
-
-        "Sending report...".WriteLine(MessageType.Started);
-
-        Thread.Sleep(duration);
-
-        //  deliveryMethod.Invoke(report);
-
-        // if (deliveryMethod!=null)
-        //     deliveryMethod(report); // wersja skrócona wywołania delegata
-
-        var formattedReport = format(report);
-
-        deliveryMethod?.Invoke(formattedReport); // wersja skrócona wywołania delegata
-
-        $"Report sent: {formattedReport}".WriteLine(MessageType.Success);
-
-        stopwatch.Stop();
-
-        _reportSent?.Invoke(this, new ReportSentEventArgs(formattedReport, DateTime.Now, stopwatch.Elapsed));
+        return Task.Run(() => Send(report, deliveryMethod, format, duration));
     }
 }

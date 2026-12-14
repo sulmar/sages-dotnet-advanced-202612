@@ -59,12 +59,25 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
-if (isValid(report))
-{    
-   // thread1.Start(); 
-   // sendTask.Start(); // Uruchamia zadanie w tle, które wykonuje metodę Send
-    Task sendTask = Task.Run(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy i uruchamia zadanie w tle, które wykonuje metodę Send
 
+
+if (isValid(report))
+{
+    // thread1.Start(); 
+    // sendTask.Start(); // Uruchamia zadanie w tle, które wykonuje metodę Send
+
+    // Utworzenie i uruchomienie zadania w tle, które wykonuje metodę Send z użyciem fabryki zadań (Task.Factory.StartNew) z opcją TaskCreationOptions.LongRunning, co sugeruje, że zadanie może być długotrwałe i może wymagać dedykowanego wątku.
+    // Task sendTask = Task.Factory.StartNew(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4)), TaskCreationOptions.LongRunning);
+
+    // Utworzenie i uruchomienie zadania w tle, które wykonuje metodę Send z użyciem Task.Run, co jest wygodnym sposobem na uruchamianie krótkotrwałych zadań w tle.
+
+    Task sendTask = reportSender.SendAsync(report, delivery, pipeline, TimeSpan.FromSeconds(4)); // Tworzy i uruchamia zadanie w tle, które wykonuje metodę Send
+
+    "Doing other work...".WriteLine(MessageType.Progress);
+
+    await Task.Delay(TimeSpan.FromSeconds(3));
+
+    await sendTask; // Czeka na zakończenie zadania w tle, które wykonuje metodę Send
 }
 else
 {
@@ -72,9 +85,7 @@ else
 }
 
 
-"Doing other work...".WriteLine(MessageType.Progress);
 
-Thread.Sleep(TimeSpan.FromSeconds(3));
 
 stopwatch.Stop();
 
