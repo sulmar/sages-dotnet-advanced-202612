@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Arial,sans-serif">
+<rect width="760" height="320" fill="white"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+<text x="24" y="32" font-size="20" font-weight="bold" fill="#1f2937">ReportSent</text>
+<path d="M205 142 H365.0 V87 H522" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M205 142 H365.0 V142 H522" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M205 142 H365.0 V197 H522" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="25" y="120" width="180" height="44" rx="6" fill="#2563eb"/>
+<text x="115" y="147" text-anchor="middle" font-size="15" fill="white">ReportSender</text>
+<rect x="525" y="65" width="180" height="44" rx="6" fill="#16a34a"/>
+<text x="615" y="92" text-anchor="middle" font-size="15" fill="white">Logger</text>
+<rect x="525" y="120" width="180" height="44" rx="6" fill="#16a34a"/>
+<text x="615" y="147" text-anchor="middle" font-size="15" fill="white">Statistics</text>
+<rect x="525" y="175" width="180" height="44" rx="6" fill="#16a34a"/>
+<text x="615" y="202" text-anchor="middle" font-size="15" fill="white">Notification</text>
+<text x="24" y="300" font-size="14" fill="#475569">Powiadomienie po pomyślnym dostarczeniu raportu.</text></svg>
