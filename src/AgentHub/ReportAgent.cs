@@ -23,17 +23,14 @@ public class ReportAgent
 
         for (int percent = 0; percent <= 100; percent += 20)
         {
-            if (token.IsCancellationRequested)
-            {
-                "Report generation cancelled.".WriteLine(MessageType.Cancelled);
+            //if (token.IsCancellationRequested)
+            //{                
+            //    throw new OperationCanceledException();
+            //}
 
-                throw new OperationCanceledException();
-                
-               // token.ThrowIfCancellationRequested();
-                
-            }
+            token.ThrowIfCancellationRequested();
 
-            await Task.Delay(TimeSpan.FromSeconds(3));
+            await Task.Delay(TimeSpan.FromSeconds(3), token);
            
             progress?.Report(percent);
         }
