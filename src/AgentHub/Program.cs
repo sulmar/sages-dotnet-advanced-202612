@@ -18,6 +18,8 @@ $"Prompt: {prompt}".WriteLine(MessageType.Info);
 // Action<string> delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
 var delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
 
+// Predicate<string> = Func<string, bool> - to typ opisujący sygnaturę metody zwracającej wartość logiczną
+
 Predicate<string> isValid = text =>
     !string.IsNullOrWhiteSpace(text) 
     && text.Length <= 500 
