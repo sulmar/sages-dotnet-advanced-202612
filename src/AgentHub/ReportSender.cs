@@ -12,6 +12,8 @@ public class ReportSender
 
     public static void DeliveryTeams(string report) => "Delivering by Teams".WriteLine(MessageType.Info);
 
+    public event Action<string>? ReportSent;
+
     public void Send(string report, Action<string> deliveryMethod, Func<string, string> format)
     {
         "Sending report...".WriteLine(MessageType.Started);
@@ -28,5 +30,7 @@ public class ReportSender
         deliveryMethod?.Invoke(formattedReport); // wersja skrócona wywołania delegata
 
         $"Report sent: {formattedReport}".WriteLine(MessageType.Success);
+
+        ReportSent?.Invoke(formattedReport);
     }
 }

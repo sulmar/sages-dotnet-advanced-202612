@@ -51,6 +51,11 @@ Predicate<string> isValid = text =>
     && text.Length <= 500 
     && text.Contains("Rekomendujemy", StringComparison.OrdinalIgnoreCase);
 
+
+reportSender.ReportSent += formattedReport => $"Report sent event: {formattedReport}".WriteLine(MessageType.Diagnostic);
+// reportSender.ReportSent?.Invoke("fake report"); // to nie powinno być możliwe
+
+
 if (isValid(report))
 {
     // Wyrażenie lambda w przypadku więcej niż jednej instrukcji wymaga użycia nawiasów klamrowych
