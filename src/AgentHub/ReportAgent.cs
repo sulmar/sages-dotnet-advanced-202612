@@ -17,11 +17,17 @@ public class ReportAgent
         return "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsługi klienta.";
     }
 
-    public async Task<string> GenerateAsync(string prompt)
+    public async Task<string> GenerateAsync(string prompt, IProgress<int>? progress = null)
     {
         $"Generating report for prompt: {prompt}".WriteLine(MessageType.Started);
 
-        await Task.Delay(TimeSpan.FromSeconds(3));
+        for (int percent = 0; percent <= 100; percent += 20)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(1));
+           
+            progress?.Report(percent);
+        }
+        
 
         "Report generated.".WriteLine(MessageType.Success);
 

@@ -60,7 +60,9 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt);
+var progress = new Progress<int>(percent => $"Generating report... ({percent}%)".WriteLine(MessageType.Diagnostic));
+
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, progress);
 
 "next job".WriteLine(MessageType.Success);
 
