@@ -29,7 +29,12 @@ public class ReportSender
 
     public static void DeliveryTeams(string report) => "Delivering by Teams".WriteLine(MessageType.Info);
 
-    public event EventHandler<ReportSentEventArgs>? ReportSent;
+    private EventHandler<ReportSentEventArgs>? _reportSent;
+    public event EventHandler<ReportSentEventArgs>? ReportSent
+    {
+        add => _reportSent += value;
+        remove => _reportSent -= value; 
+    }
 
     public void Send(string report, Action<string> deliveryMethod, Func<string, string> format)
     {
@@ -52,6 +57,6 @@ public class ReportSender
 
         stopwatch.Stop();
 
-        ReportSent?.Invoke(this, new ReportSentEventArgs(formattedReport, DateTime.Now, stopwatch.Elapsed));
+        _reportSent?.Invoke(this, new ReportSentEventArgs(formattedReport, DateTime.Now, stopwatch.Elapsed));
     }
 }
