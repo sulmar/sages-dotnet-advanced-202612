@@ -11,3 +11,14 @@ public static class FuncExtensions
         public Func<TInput, TOutput> Then<TOutput>(Func<TIntermediate, TOutput> second) => input => second(first(input));
     }
 }
+
+
+public static class DateTimeExtensions
+{
+    // public static bool IsHoliday(this DateTime date) => date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday;
+
+    extension(DateTime date)
+    {
+        public bool IsHoliday() => date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday;
+    }
+}

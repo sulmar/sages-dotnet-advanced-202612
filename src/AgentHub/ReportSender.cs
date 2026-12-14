@@ -1,4 +1,21 @@
+using System.Diagnostics;
+
 namespace AgentHub;
+
+
+public class ReportSentEventArgs : EventArgs
+{
+    public string Report { get; }
+    public DateTime CompletedAt { get; } = DateTime.Now;
+    public TimeSpan Duration { get;  }
+    public ReportSentEventArgs(string report, DateTime completedAt, TimeSpan duration)
+    {
+        Report = report;
+        CompletedAt = completedAt;
+        Duration = duration;
+    }
+}
+
 
 public class ReportSender
 {
@@ -12,10 +29,12 @@ public class ReportSender
 
     public static void DeliveryTeams(string report) => "Delivering by Teams".WriteLine(MessageType.Info);
 
-    public event Action<string>? ReportSent;
+    public event EventHandler<ReportSentEventArgs>? ReportSent;
 
     public void Send(string report, Action<string> deliveryMethod, Func<string, string> format)
     {
+        var stopwatch = Stopwatch.StartNew();
+
         "Sending report...".WriteLine(MessageType.Started);
 
         Thread.Sleep(TimeSpan.FromSeconds(4));
@@ -31,6 +50,8 @@ public class ReportSender
 
         $"Report sent: {formattedReport}".WriteLine(MessageType.Success);
 
-        ReportSent?.Invoke(formattedReport);
+        stopwatch.Stop();
+
+        ReportSent?.Invoke(this, new ReportSentEventArgs(formattedReport, DateTime.Now, stopwatch.Elapsed));
     }
 }

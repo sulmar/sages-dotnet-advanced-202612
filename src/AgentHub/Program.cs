@@ -52,7 +52,7 @@ Predicate<string> isValid = text =>
     && text.Contains("Rekomendujemy", StringComparison.OrdinalIgnoreCase);
 
 
-reportSender.ReportSent += formattedReport => $"Report sent event: {formattedReport}".WriteLine(MessageType.Diagnostic);
+reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report sent event: {e.Report} at {e.CompletedAt} (Duration: {e.Duration})".WriteLine(MessageType.Diagnostic);
 // reportSender.ReportSent?.Invoke("fake report"); // to nie powinno być możliwe
 
 
