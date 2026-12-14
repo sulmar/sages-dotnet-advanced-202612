@@ -47,19 +47,24 @@ Func<string, string> pipeline = subtract
 // Predicate<string> = Func<string, bool> - to typ opisujący sygnaturę metody zwracającej wartość logiczną
 
 Predicate<string> isValid = text =>
-    !string.IsNullOrWhiteSpace(text) 
-    && text.Length <= 500 
+    !string.IsNullOrWhiteSpace(text)
+    && text.Length <= 500
     && text.Contains("Rekomendujemy", StringComparison.OrdinalIgnoreCase);
 
 
 reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report sent event: {e.Report} at {e.CompletedAt} (Duration: {e.Duration})".WriteLine(MessageType.Diagnostic);
 // reportSender.ReportSent?.Invoke("fake report"); // to nie powinno być możliwe
 
+// Thread thread1 = new Thread(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4)));
+
+Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4)));
 
 if (isValid(report))
 {
     // Wyrażenie lambda w przypadku więcej niż jednej instrukcji wymaga użycia nawiasów klamrowych
-    reportSender.Send(report, delivery, pipeline);
+   // thread1.Start();
+    sendTask.Start();
+
 }
 else
 {
@@ -69,7 +74,7 @@ else
 
 "Doing other work...".WriteLine(MessageType.Progress);
 
-Thread.Sleep(3000);
+Thread.Sleep(TimeSpan.FromSeconds(3));
 
 stopwatch.Stop();
 

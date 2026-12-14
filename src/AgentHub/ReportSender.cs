@@ -33,21 +33,45 @@ public class ReportSender
     public event EventHandler<ReportSentEventArgs>? ReportSent
     {
         add => _reportSent += value;
-        remove => _reportSent -= value; 
+        remove => _reportSent -= value;
     }
 
-    public void Send(string report, Action<string> deliveryMethod, Func<string, string> format)
+    public void Send(string report, Action<string> deliveryMethod, Func<string, string> format, TimeSpan duration)
     {
         var stopwatch = Stopwatch.StartNew();
 
         "Sending report...".WriteLine(MessageType.Started);
 
-        Thread.Sleep(TimeSpan.FromSeconds(4));
+        Thread.Sleep(duration);
 
         //  deliveryMethod.Invoke(report);
 
-       // if (deliveryMethod!=null)
-       //     deliveryMethod(report); // wersja skrócona wywołania delegata
+        // if (deliveryMethod!=null)
+        //     deliveryMethod(report); // wersja skrócona wywołania delegata
+
+        var formattedReport = format(report);
+
+        deliveryMethod?.Invoke(formattedReport); // wersja skrócona wywołania delegata
+
+        $"Report sent: {formattedReport}".WriteLine(MessageType.Success);
+
+        stopwatch.Stop();
+
+        _reportSent?.Invoke(this, new ReportSentEventArgs(formattedReport, DateTime.Now, stopwatch.Elapsed));
+    }
+
+    public void SendAsync(string report, Action<string> deliveryMethod, Func<string, string> format, TimeSpan duration)
+    {
+        var stopwatch = Stopwatch.StartNew();
+
+        "Sending report...".WriteLine(MessageType.Started);
+
+        Thread.Sleep(duration);
+
+        //  deliveryMethod.Invoke(report);
+
+        // if (deliveryMethod!=null)
+        //     deliveryMethod(report); // wersja skrócona wywołania delegata
 
         var formattedReport = format(report);
 
