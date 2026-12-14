@@ -57,13 +57,13 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Thread thread1 = new Thread(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4)));
 
-Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4)));
+// Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
 if (isValid(report))
-{
-    // Wyrażenie lambda w przypadku więcej niż jednej instrukcji wymaga użycia nawiasów klamrowych
-   // thread1.Start();
-    sendTask.Start();
+{    
+   // thread1.Start(); 
+   // sendTask.Start(); // Uruchamia zadanie w tle, które wykonuje metodę Send
+    Task sendTask = Task.Run(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy i uruchamia zadanie w tle, które wykonuje metodę Send
 
 }
 else
