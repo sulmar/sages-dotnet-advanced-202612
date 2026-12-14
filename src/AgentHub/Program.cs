@@ -15,8 +15,18 @@ var report = "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsług
 
 $"Prompt: {prompt}".WriteLine(MessageType.Info);
 
+
 // Action<string> delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
 var delivery = (string report) => "Delivering by Email".WriteLine(MessageType.Info);
+
+delivery += ReportSender.DeliverySMS;
+delivery += ReportSender.DeliveryTeams;
+delivery += Console.WriteLine;
+
+// delivery -= ReportSender.DeliveryTeams;
+
+delivery.GetInvocationList().ToList().ForEach(del => del.ToString().WriteLine(MessageType.Diagnostic));
+
 
 // Predicate<string> = Func<string, bool> - to typ opisujący sygnaturę metody zwracającej wartość logiczną
 
