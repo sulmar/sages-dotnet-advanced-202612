@@ -27,6 +27,18 @@ delivery += Console.WriteLine;
 
 delivery.GetInvocationList().ToList().ForEach(del => del.ToString().WriteLine(MessageType.Diagnostic));
 
+Func<string, string> subtract = report =>
+{
+    if (report.Length <= 30) return report;
+    return report.Substring(0, 30) + "...";
+};
+
+
+Func<string, string> normalize = report => report.ToLowerInvariant().Trim();
+
+Func<string, string> pipeline = report => subtract(normalize(ReportSender.FormatAsMarkdown(report)));
+
+
 
 // Predicate<string> = Func<string, bool> - to typ opisujący sygnaturę metody zwracającej wartość logiczną
 
@@ -38,11 +50,7 @@ Predicate<string> isValid = text =>
 if (isValid(report))
 {
     // Wyrażenie lambda w przypadku więcej niż jednej instrukcji wymaga użycia nawiasów klamrowych
-    reportSender.Send(report, delivery, report =>
-    {
-        if (report.Length <= 30) return report;
-        return report.Substring(0, 30) + "...";
-    });
+    reportSender.Send(report, delivery, pipeline);
 }
 else
 {
