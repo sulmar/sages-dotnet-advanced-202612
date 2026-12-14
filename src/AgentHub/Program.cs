@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using AgentHub;
 
-// ConsoleExtensions.Legend();
+//ConsoleExtensions.Legend();
 
 var stopwatch = Stopwatch.StartNew();
 
@@ -15,7 +15,7 @@ var report = "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsług
 
 $"Prompt: {prompt}".WriteLine(MessageType.Info);
 
-reportSender.Send(report);
+reportSender.Send(report, ReportSender.DeliveryTeams);
 
 "Doing other work...".WriteLine(MessageType.Progress);
 
