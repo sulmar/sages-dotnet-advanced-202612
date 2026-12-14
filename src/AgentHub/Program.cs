@@ -36,8 +36,10 @@ Func<string, string> subtract = report =>
 
 Func<string, string> normalize = report => report.ToLowerInvariant().Trim();
 
+// Kompozycja funkcji - łączenie funkcji w potok przetwarzania danych za pomocą wyrażenia lambda
 // Func<string, string> pipeline = report => subtract(normalize(ReportSender.FormatAsMarkdown(report)));
 
+// Kompozycja funkcji - łączenie funkcji w potok przetwarzania danych za pomocą metody rozszerzającej Then zdefiniowanej w klasie FuncExtensions
 Func<string, string> pipeline = subtract
     .Then(normalize)
     .Then(ReportSender.FormatAsMarkdown);
