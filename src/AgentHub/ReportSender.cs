@@ -2,10 +2,6 @@ namespace AgentHub;
 
 public class ReportSender
 {
-    // Delegat - to typ opisujacy sygnaturę metody
-    public delegate void DeliveryHandler(string report);
-
-
     public static void DeliverySMS(string report)
     {
         "Delivering by SMS".WriteLine(MessageType.Info);
@@ -21,7 +17,7 @@ public class ReportSender
         "Delivering by Teams".WriteLine(MessageType.Info);
     }
 
-    public void Send(string report, DeliveryHandler deliveryMethod)
+    public void Send(string report, Action<string> deliveryMethod)
     {
         "Sending report...".WriteLine(MessageType.Started);
 
