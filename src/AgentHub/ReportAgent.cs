@@ -17,21 +17,12 @@ public class ReportAgent
         return "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsługi klienta.";
     }
 
-    public async Task<string> GenerateAsync(string prompt, FinalcialAgent finalcialAgent, TechnicalAgent technicalAgent, RiskAgent riskAgent, CancellationToken token = default, IProgress<int>? progress = null)
-    {
-        StringBuilder builder = new StringBuilder();
+    public async Task<string> GenerateAsync(string prompt, IEnumerable<IAgent> agents, CancellationToken token = default, IProgress<int>? progress = null)
+    {        
 
-        Task<string> task1 = finalcialAgent.GenerateAsync(prompt);
-        Task<string> task2 = technicalAgent.GenerateAsync(prompt);
-        Task<string> task3 = riskAgent.GenerateAsync(prompt);        
-
-        string[] results = await Task.WhenAll(task1, task2, task3);
-
-        builder.AppendLine(results[0]);
-        builder.AppendLine(results[1]);
-        builder.AppendLine(results[2]);
-
-        var analysis = builder.ToString();
+        string[] results = await Task.WhenAll(agents.Select(a => a.GenerateAsync(prompt)));
+        
+        var analysis = string.Join('\n', results);
 
         $"Generating report for prompt: {prompt}".WriteLine(MessageType.Started);
 
@@ -65,7 +56,13 @@ public class ReportAgent
     }
 }
 
-public class FinalcialAgent
+
+public interface IAgent
+{
+    Task<string> GenerateAsync(string prompt);
+}
+
+public class FinalcialAgent : IAgent
 {
     public async Task<string> GenerateAsync(string prompt)
     {
@@ -77,7 +74,7 @@ public class FinalcialAgent
     }
 }
 
-public class TechnicalAgent
+public class TechnicalAgent : IAgent
 {
     public async Task<string> GenerateAsync(string prompt)
     {
@@ -89,7 +86,7 @@ public class TechnicalAgent
     }
 }
 
-public class RiskAgent
+public class RiskAgent : IAgent
 {
     public async Task<string> GenerateAsync(string prompt)
     {
