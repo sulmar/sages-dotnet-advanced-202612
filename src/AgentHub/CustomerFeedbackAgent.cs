@@ -43,12 +43,13 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
 
         */
 
+        // PLINQ - Parallel LINQ
 
         int total = documents
             .AsParallel()
             .WithDegreeOfParallelism(2)
             .WithCancellation(token)
-            .Select(Analize)
+            .Select(Analize)                        
             .Sum();
 
         stopwatch.Stop();
