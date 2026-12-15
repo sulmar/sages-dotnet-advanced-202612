@@ -3,54 +3,6 @@ using System.Diagnostics;
 
 namespace AgentHub.Agents;
 
-
-public class StatisticsAgent : IAgent
-{
-    public async Task<string> GenerateAsync(string prompt, CancellationToken token)
-    {
-        var options = new ParallelOptions
-        {
-            CancellationToken = token,
-            MaxDegreeOfParallelism = 2 // Environment.ProcessorCount
-        };
-
-
-        await Task.Run(() => Parallel.Invoke(options, PrepareCustomerStatistics, PrepareSalesStatistics, PrepareCostStatistics));
-
-        "Statistics prepared.".WriteLine(MessageType.Success);
-
-        return "Przygotowano statystyki.";
-    }
-
-    void PrepareCustomerStatistics()
-    {
-        "Preparing customer statistics...".WriteLine(MessageType.Started);
-
-        Thread.SpinWait(50_000_000);
-
-        "Preparing customer statistics completed.".WriteLine(MessageType.Success);
-
-    }
-
-    void PrepareSalesStatistics()
-    {
-        "Preparing sales statistics...".WriteLine(MessageType.Started);
-
-        Thread.SpinWait(50_000_000);
-
-        "Preparing sales statistics completed.".WriteLine(MessageType.Success);
-    }
-
-    void PrepareCostStatistics()
-    {
-        "Preparing cost statistics...".WriteLine(MessageType.Started);
-
-        Thread.SpinWait(50_000_000);
-
-        "Preparing cost statistics completed.".WriteLine(MessageType.Success);
-    }
-}
-
 public class CustomerFeedbackAgent(string[] documents) : IAgent
 {
     public Task<string> GenerateAsync(string prompt, CancellationToken token)
@@ -92,12 +44,26 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
 
         // PLINQ - Parallel LINQ
 
-        int total = documents
-            .AsParallel()
-            .WithDegreeOfParallelism(2)
-            .WithCancellation(token)
-            .Select(Analize)                        
-            .Sum();
+        //int total = documents
+        //    .AsParallel()
+        //    .WithDegreeOfParallelism(2)
+        //    .WithCancellation(token)
+        //    .Select(Analize)                        
+        //    .Sum();
+
+        var options = new ParallelOptions
+        {
+            CancellationToken = token,
+            MaxDegreeOfParallelism = 2 // Environment.ProcessorCount
+        };
+
+        Parallel.ForEachAsync(documents, async (document, token) =>
+        {
+            var result = await AnalizeAsync(document, token);
+            Interlocked.Add(ref counter, 1);
+        });
+
+        int total = results.Sum();
 
         stopwatch.Stop();
 
@@ -114,5 +80,18 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
 
         return document.Split(' ') // tokenizacja dokumentu na słowa
             .Count(word => word.Contains("reklamacja", StringComparison.OrdinalIgnoreCase));
+    }
+
+
+    private async Task<int> AnalizeAsync(string document, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+
+        $"Analyzing document {document} for keywords related to complaints...".WriteLine(MessageType.Diagnostic);
+
+        await Task.Delay(TimeSpan.FromMilliseconds(10), token); // symulacja opóźnienia w analizie dokumentu)
+
+        return document.Split(' ') // tokenizacja dokumentu na słowa
+            .Count(word => word.Contains("reklamacja", StringComparison.OrdinalIgnoreCase));        
     }
 }
