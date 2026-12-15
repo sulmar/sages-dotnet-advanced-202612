@@ -21,9 +21,15 @@ public class ReportAgent
     {
         StringBuilder builder = new StringBuilder();
 
-        builder.AppendLine(await finalcialAgent.GenerateAsync(prompt));
-        builder.AppendLine(await technicalAgent.GenerateAsync(prompt));
-        builder.AppendLine(await riskAgent.GenerateAsync(prompt));
+        Task<string> task1 = finalcialAgent.GenerateAsync(prompt);
+        Task<string> task2 = technicalAgent.GenerateAsync(prompt);
+        Task<string> task3 = riskAgent.GenerateAsync(prompt);        
+
+        string[] results = await Task.WhenAll(task1, task2, task3);
+
+        builder.AppendLine(results[0]);
+        builder.AppendLine(results[1]);
+        builder.AppendLine(results[2]);
 
         var analysis = builder.ToString();
 
@@ -65,6 +71,8 @@ public class FinalcialAgent
     {
         "Financial report started.".WriteLine(MessageType.Started);
         await Task.Delay(TimeSpan.FromSeconds(4));
+        "Financial report generated.".WriteLine(MessageType.Success);
+
         return "Szacunkowy koszt wdriżenia asystenta AI w dziale obsługi klienta to 150 000 PLN.";
     }
 }
@@ -75,6 +83,8 @@ public class TechnicalAgent
     {
         "Technical analysis started.".WriteLine(MessageType.Started);
         await Task.Delay(TimeSpan.FromSeconds(3));
+        "Technical report generated.".WriteLine(MessageType.Success);
+
         return "Należy zapewnić integrację z systemem CRM.";
     }
 }
@@ -85,6 +95,8 @@ public class RiskAgent
     {
         "Risk analysis started.".WriteLine(MessageType.Started);
         await Task.Delay(TimeSpan.FromSeconds(2));
+        "Risk report generated.".WriteLine(MessageType.Success);
+
         return "Należy zapewnic ochronę danych osobowych.";
     }
 }
