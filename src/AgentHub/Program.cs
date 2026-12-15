@@ -65,17 +65,9 @@ CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(3
 
 var progress = new Progress<int>(percent => $"Generating report... ({percent}%)".WriteLine(MessageType.Diagnostic));
 
-FinalcialAgent finalcialAgent = new FinalcialAgent();
-TechnicalAgent technicalAgent = new TechnicalAgent();
-RiskAgent riskAgent = new RiskAgent();
+IAgent agent = new CompositeAgent(new FinalcialAgent(), new TechnicalAgent(), new RiskAgent());
 
-IAgent agent = new CompositeAgent(finalcialAgent, technicalAgent, riskAgent);
-
-// IAgent[] agents = [finalcialAgent, technicalAgent, riskAgent];
-
-// IAgent[] agents = [technicalAgent];
-
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, riskAgent, cts.Token, progress);
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, agent, cts.Token, progress);
 
 Console.CancelKeyPress += (sender, e) =>
 {

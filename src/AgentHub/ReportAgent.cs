@@ -19,7 +19,7 @@ public class ReportAgent
 
     public async Task<string> GenerateAsync(string prompt, IAgent agent, CancellationToken token = default, IProgress<int>? progress = null)
     {               
-        var analysis = await agent.GenerateAsync(prompt);
+        var analysis = await agent.GenerateAsync(prompt, token);
 
         $"Generating report for prompt: {prompt}".WriteLine(MessageType.Started);
 
@@ -56,15 +56,15 @@ public class ReportAgent
 
 public interface IAgent
 {
-    Task<string> GenerateAsync(string prompt);
+    Task<string> GenerateAsync(string prompt, CancellationToken token);
 }
 
 public class FinalcialAgent : IAgent
 {
-    public async Task<string> GenerateAsync(string prompt)
+    public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
         "Financial report started.".WriteLine(MessageType.Started);
-        await Task.Delay(TimeSpan.FromSeconds(4));
+        await Task.Delay(TimeSpan.FromSeconds(4), token);
         "Financial report generated.".WriteLine(MessageType.Success);
 
         return "Szacunkowy koszt wdriżenia asystenta AI w dziale obsługi klienta to 150 000 PLN.";
@@ -73,10 +73,10 @@ public class FinalcialAgent : IAgent
 
 public class TechnicalAgent : IAgent
 {
-    public async Task<string> GenerateAsync(string prompt)
+    public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
         "Technical analysis started.".WriteLine(MessageType.Started);
-        await Task.Delay(TimeSpan.FromSeconds(3));
+        await Task.Delay(TimeSpan.FromSeconds(3), token);
         "Technical report generated.".WriteLine(MessageType.Success);
 
         return "Należy zapewnić integrację z systemem CRM.";
@@ -85,24 +85,24 @@ public class TechnicalAgent : IAgent
 
 public class RiskAgent : IAgent
 {
-    public async Task<string> GenerateAsync(string prompt)
+    public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
         "Risk analysis started.".WriteLine(MessageType.Started);
-        await Task.Delay(TimeSpan.FromSeconds(2));
+        await Task.Delay(TimeSpan.FromSeconds(2), token);
         "Risk report generated.".WriteLine(MessageType.Success);
 
-        return "Należy zapewnic ochronę danych osobowych.";
+        return "Należy zapewnic ochronę danych osobowych."; 
     }
 }
 
 // CompositeAgent - implementacja wzorca projektowego Composite
 //
-// Primary constructorte
+// Primary constructor
 public class CompositeAgent(params IAgent[] agents) : IAgent 
 {
-    public async Task<string> GenerateAsync(string prompt)
+    public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
-        string[] results = await Task.WhenAll(agents.Select(a => a.GenerateAsync(prompt)));
+        string[] results = await Task.WhenAll(agents.Select(a => a.GenerateAsync(prompt, token)));
 
         var analysis = string.Join('\n', results);
 
