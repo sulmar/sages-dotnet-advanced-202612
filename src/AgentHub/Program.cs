@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Net.Http.Headers;
 using AgentHub;
 using AgentHub.Agents;
+using AgentHub.Handlers;
 
 //ConsoleExtensions.Legend();
 
@@ -92,7 +93,14 @@ IAgent customerFeedbackAgent = new CustomerFeedbackAgent(documents);
 
 IAgent agent = new CompositeAgent(businessTeam, expertTeam);
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, agent, cts.Token, progress);
+// Kompozycja łańcucha odpowiedzialności
+var handler = new ValidationHandler();
+
+handler
+    .SetNext(new BudgetHandler(100))
+    .SetNext(new ReportHandler(agent));
+
+Task<string> reportTask = handler.HandleAsync(prompt, cts.Token);
 
 Console.CancelKeyPress += (sender, e) =>
 {
