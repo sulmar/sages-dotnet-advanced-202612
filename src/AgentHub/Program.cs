@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net.Http.Headers;
 using AgentHub;
+using AgentHub.Agents;
 
 //ConsoleExtensions.Legend();
 
@@ -65,7 +66,10 @@ CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(3
 
 var progress = new Progress<int>(percent => $"Generating report... ({percent}%)".WriteLine(MessageType.Diagnostic));
 
-IAgent agent = new CompositeAgent(new FinalcialAgent(), new TechnicalAgent(), new RiskAgent());
+IAgent businessTeam = new CompositeAgent(new FinalcialAgent(), new RiskAgent());
+IAgent expertTeam = new CompositeAgent(new TechnicalAgent());
+
+IAgent agent = new CompositeAgent(businessTeam, expertTeam);
 
 Task<string> reportTask = reportAgent.GenerateAsync(prompt, agent, cts.Token, progress);
 
