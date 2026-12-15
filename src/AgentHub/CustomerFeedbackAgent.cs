@@ -21,7 +21,12 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
         //    total += Analize(document);
         //}
 
-        Parallel.ForEach(documents, document =>
+        var options = new ParallelOptions
+        {
+            MaxDegreeOfParallelism = 1 // Environment.ProcessorCount
+        };
+
+        Parallel.ForEach(documents, options, document =>
         {
             var result = Analize(document);
 
