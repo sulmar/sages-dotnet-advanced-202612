@@ -17,12 +17,9 @@ public class ReportAgent
         return "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsługi klienta.";
     }
 
-    public async Task<string> GenerateAsync(string prompt, IEnumerable<IAgent> agents, CancellationToken token = default, IProgress<int>? progress = null)
-    {        
-
-        string[] results = await Task.WhenAll(agents.Select(a => a.GenerateAsync(prompt)));
-        
-        var analysis = string.Join('\n', results);
+    public async Task<string> GenerateAsync(string prompt, IAgent agent, CancellationToken token = default, IProgress<int>? progress = null)
+    {               
+        var analysis = await agent.GenerateAsync(prompt);
 
         $"Generating report for prompt: {prompt}".WriteLine(MessageType.Started);
 
@@ -95,6 +92,21 @@ public class RiskAgent : IAgent
         "Risk report generated.".WriteLine(MessageType.Success);
 
         return "Należy zapewnic ochronę danych osobowych.";
+    }
+}
+
+// CompositeAgent - implementacja wzorca projektowego Composite
+//
+// Primary constructorte
+public class CompositeAgent(params IAgent[] agents) : IAgent 
+{
+    public async Task<string> GenerateAsync(string prompt)
+    {
+        string[] results = await Task.WhenAll(agents.Select(a => a.GenerateAsync(prompt)));
+
+        var analysis = string.Join('\n', results);
+
+        return analysis;
     }
 }
 

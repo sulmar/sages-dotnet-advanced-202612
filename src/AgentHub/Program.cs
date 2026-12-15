@@ -69,9 +69,13 @@ FinalcialAgent finalcialAgent = new FinalcialAgent();
 TechnicalAgent technicalAgent = new TechnicalAgent();
 RiskAgent riskAgent = new RiskAgent();
 
-IAgent[] agents = [finalcialAgent, technicalAgent, riskAgent];
+IAgent agent = new CompositeAgent(finalcialAgent, technicalAgent, riskAgent);
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, agents, cts.Token, progress);
+// IAgent[] agents = [finalcialAgent, technicalAgent, riskAgent];
+
+// IAgent[] agents = [technicalAgent];
+
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, riskAgent, cts.Token, progress);
 
 Console.CancelKeyPress += (sender, e) =>
 {
