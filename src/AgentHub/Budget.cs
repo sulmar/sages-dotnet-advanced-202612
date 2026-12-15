@@ -28,17 +28,19 @@ public class UnsafeBudget
     }
 }
 
-
 public class Budget
 {
     private decimal _balance;
+
+
     public Budget(decimal initialBalance) => _balance = initialBalance;
     public decimal Balance => _balance;
 
-    private readonly object _gate = new object();
+   //  private readonly object _gate = new();
+     private readonly Lock _gate = new(); // NET 9+
 
     public bool TryReserve(decimal amount)
-    {
+    {        
         lock (_gate)
         {
            
@@ -55,4 +57,23 @@ public class Budget
         }
     }
 
+    /*
+     public bool TryReserve(decimal amount)
+    {
+        Lock.Scope scope = _gate.EnterScope();
+        try
+        {
+            if (_balance < amount)
+            {
+                return false;
+            }
+            _balance -= amount;
+            return true;
+        }
+        finally
+        {
+            scope.Dispose();
+        }
+    }
+    */
 }
