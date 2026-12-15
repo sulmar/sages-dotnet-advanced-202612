@@ -21,6 +21,7 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
         //    total += Analize(document);
         //}
 
+        /*
         var options = new ParallelOptions
         {
             CancellationToken = token,
@@ -39,6 +40,16 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
         });
 
         int total = results.Sum();
+
+        */
+
+
+        int total = documents
+            .AsParallel()
+            .WithDegreeOfParallelism(2)
+            .WithCancellation(token)
+            .Select(Analize)
+            .Sum();
 
         stopwatch.Stop();
 
