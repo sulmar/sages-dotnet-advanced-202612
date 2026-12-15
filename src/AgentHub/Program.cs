@@ -69,9 +69,13 @@ var progress = new Progress<int>(percent => $"Generating report... ({percent}%)"
 IAgent businessTeam = new CompositeAgent(new FinalcialAgent(), new RiskAgent());
 IAgent expertTeam = new CompositeAgent(new TechnicalAgent());
 
+var documents = Enumerable.Range(1, 1_000_000).Select(i => $"Zgłoszenie {i}. Reklamacja produktu. Opóźnienie dostawy.").ToArray();
+
+IAgent customerFeedbackAgent = new CustomerFeedbackAgent(documents);
+
 IAgent agent = new CompositeAgent(businessTeam, expertTeam);
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, agent, cts.Token, progress);
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, customerFeedbackAgent, cts.Token, progress);
 
 Console.CancelKeyPress += (sender, e) =>
 {
