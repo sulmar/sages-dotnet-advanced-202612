@@ -14,6 +14,8 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
 
         var results = new ConcurrentBag<int>();
 
+        int counter = 0;
+
         //foreach (var document in documents)
         //{
         //    total += Analize(document);
@@ -24,6 +26,10 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
             var result = Analize(document);
 
             results.Add(result);
+
+            // counter++;            
+            Interlocked.Add(ref counter, 1);
+            // Interlocked.Increment(ref counter); // skrócona wersja licznika wątków
         });
 
         int total = results.Sum();
@@ -32,7 +38,7 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
 
         $"Elapsed time for customer feedback analysis: {stopwatch.Elapsed.TotalMilliseconds:0}ms".WriteLine(MessageType.Diagnostic);
 
-        return Task.FromResult( $"W analizowanych dokumentach znaleziono {total} słów kluczowych związanych z reklamacjami." );
+        return Task.FromResult( $"W analizowanych {counter} dokumentach znaleziono {total} słów kluczowych związanych z reklamacjami." );
 
 
     }
