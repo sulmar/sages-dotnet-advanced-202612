@@ -56,7 +56,7 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
             CancellationToken = token,
             MaxDegreeOfParallelism = 2 // Environment.ProcessorCount
         };
-
+        
         Parallel.ForEachAsync(documents, async (document, token) =>
         {
             var result = await AnalizeAsync(document, token);

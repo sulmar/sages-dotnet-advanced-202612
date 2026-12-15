@@ -5,6 +5,20 @@ using AgentHub.Agents;
 
 //ConsoleExtensions.Legend();
 
+var budget = new UnsafeBudget(100m);
+
+var results = await Task.WhenAll(
+    Task.Run(() => budget.TryReserve(40m)), // FinancialAgent
+    Task.Run(() => budget.TryReserve(40m)), // RiskAgent
+    Task.Run(() => budget.TryReserve(40m))  // TechnicalAgent
+);
+
+
+$"Budget balance {budget.Balance} after {results.Count()} accepted reservations: ".WriteLine(MessageType.Diagnostic);
+
+
+return;
+
 var stopwatch = Stopwatch.StartNew();
 
 var reportSender = new ReportSender();
