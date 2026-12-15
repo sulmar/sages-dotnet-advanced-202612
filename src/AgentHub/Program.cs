@@ -5,7 +5,7 @@ using AgentHub.Agents;
 
 //ConsoleExtensions.Legend();
 
-var budget = new UnsafeBudget(100m);
+var budget = new Budget(100m);
 
 var results = await Task.WhenAll(
     Task.Run(() => budget.TryReserve(40m)), // FinancialAgent
@@ -13,8 +13,7 @@ var results = await Task.WhenAll(
     Task.Run(() => budget.TryReserve(40m))  // TechnicalAgent
 );
 
-
-$"Budget balance {budget.Balance} after {results.Count()} accepted reservations: ".WriteLine(MessageType.Diagnostic);
+$"Budget balance {budget.Balance} after {results.Count(r => r == true)} accepted reservations: ".WriteLine(MessageType.Diagnostic);
 
 
 return;
@@ -94,7 +93,7 @@ Task<string> reportTask = reportAgent.GenerateAsync(prompt, customerFeedbackAgen
 Console.CancelKeyPress += (sender, e) =>
 {
     e.Cancel = true; // Zapobiega zamknięciu aplikacji po naciśnięciu Ctrl+C
-    cts.Cancel();    
+    cts.Cancel();
 };
 
 
