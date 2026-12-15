@@ -5,7 +5,7 @@ public class TechnicalAgent(AiClient client) : IAgent
     public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
         "Technical analysis started.".WriteLine(MessageType.Started);
-        await Task.Delay(TimeSpan.FromSeconds(3), token);
+        // await Task.Delay(TimeSpan.FromSeconds(3), token);
 
         var result = await client.SendAsync($"Technical: {prompt}", token);
 

@@ -6,7 +6,7 @@ public class RiskAgent(AiClient client) : IAgent
     {
         "Risk analysis started.".WriteLine(MessageType.Started);
 
-        await Task.Delay(TimeSpan.FromSeconds(2), token);
+        // await Task.Delay(TimeSpan.FromSeconds(2), token);
 
         var result = await client.SendAsync($"Risk: {prompt}", token);
         
