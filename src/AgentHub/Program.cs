@@ -69,7 +69,7 @@ var progress = new Progress<int>(percent => $"Generating report... ({percent}%)"
 IAgent businessTeam = new CompositeAgent(new FinalcialAgent(), new RiskAgent());
 IAgent expertTeam = new CompositeAgent(new TechnicalAgent());
 
-var documents = Enumerable.Range(1, 1_000_000).Select(i => $"Zgłoszenie {i}. Reklamacja produktu. Opóźnienie dostawy.").ToArray();
+var documents = Enumerable.Range(1, 100_000).Select(i => $"Zgłoszenie {i}. Reklamacja produktu. Opóźnienie dostawy.").ToArray();
 
 IAgent customerFeedbackAgent = new CustomerFeedbackAgent(documents);
 
