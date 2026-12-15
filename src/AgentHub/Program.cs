@@ -25,6 +25,7 @@ var stopwatch = Stopwatch.StartNew();
 
 var reportSender = new ReportSender();
 var reportAgent = new ReportAgent();
+var storage = new ReportStorage();
 
 var prompt = "Czy warto wdrożyć sztuczną inteligencję w dziale obsługi klienta?";
 
@@ -103,6 +104,9 @@ Console.CancelKeyPress += (sender, e) =>
 try
 {
     string report = await reportTask;
+
+    storage.Save(report);
+
 
     if (isValid(report))
     {
