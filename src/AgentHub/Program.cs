@@ -75,7 +75,7 @@ IAgent customerFeedbackAgent = new CustomerFeedbackAgent(documents);
 
 IAgent agent = new CompositeAgent(businessTeam, expertTeam);
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, customerFeedbackAgent, cts.Token, progress);
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, new StatisticsAgent(), cts.Token, progress);
 
 Console.CancelKeyPress += (sender, e) =>
 {
