@@ -41,8 +41,9 @@ Func<string, string> normalize = report => report.ToLowerInvariant().Trim();
 // Func<string, string> pipeline = report => subtract(normalize(ReportSender.FormatAsMarkdown(report)));
 
 // Kompozycja funkcji - łączenie funkcji w potok przetwarzania danych za pomocą metody rozszerzającej Then zdefiniowanej w klasie FuncExtensions
-Func<string, string> pipeline = subtract
-    .Then(normalize)
+Func<string, string> pipeline =
+    //subtract
+    normalize
     .Then(ReportSender.FormatAsMarkdown);
 
 // Predicate<string> = Func<string, bool> - to typ opisujący sygnaturę metody zwracającej wartość logiczną
@@ -60,12 +61,16 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
-CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
 
 var progress = new Progress<int>(percent => $"Generating report... ({percent}%)".WriteLine(MessageType.Diagnostic));
 
+FinalcialAgent finalcialAgent = new FinalcialAgent();
+TechnicalAgent technicalAgent = new TechnicalAgent();
+RiskAgent riskAgent = new RiskAgent();
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, cts.Token, progress);
+
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, finalcialAgent, technicalAgent, riskAgent, cts.Token, progress);
 
 Console.CancelKeyPress += (sender, e) =>
 {
