@@ -8,12 +8,26 @@ public class ReportStorage
 {
     public void Save(string report)
     {
-        $"Saving report {report}".WriteLine(MessageType.Started);
+        using var mutex = new Mutex(false, "AgentHub.ReportStorage");
 
-        Thread.Sleep(5000);
+        "Waiting for mutex".WriteLine(MessageType.Info);
 
-        File.AppendAllText("reports.txt", report + Environment.NewLine);
+        mutex.WaitOne();
 
-        $"Report saved {report}.".WriteLine(MessageType.Success);
+        try
+        {
+
+            $"Saving report {report}".WriteLine(MessageType.Started);
+
+            Thread.Sleep(5000);
+
+            File.AppendAllText("reports.txt", report + Environment.NewLine);
+
+            $"Report saved {report}.".WriteLine(MessageType.Success);
+        }
+        finally
+        {
+            mutex.ReleaseMutex();
+        }
     }
 }
