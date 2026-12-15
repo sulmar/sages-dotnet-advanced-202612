@@ -1,15 +1,16 @@
-﻿using AgentHub.Agents;
+﻿namespace AgentHub.Agents;
 
-namespace AgentHub;
-
-public class FinalcialAgent : IAgent
+public class FinalcialAgent(AiClient client) : IAgent
 {
     public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
         "Financial report started.".WriteLine(MessageType.Started);
         await Task.Delay(TimeSpan.FromSeconds(4), token);
+
+        var result = await client.SendAsync($"Financial: {prompt}", token);
+
         "Financial report generated.".WriteLine(MessageType.Success);
 
-        return "Szacunkowy koszt wdriżenia asystenta AI w dziale obsługi klienta to 150 000 PLN.";
+        return result;
     }
 }

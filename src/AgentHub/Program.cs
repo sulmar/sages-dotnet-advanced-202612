@@ -16,7 +16,10 @@ var results = await Task.WhenAll(
 $"Budget balance {budget.Balance} after {results.Count(r => r == true)} accepted reservations: ".WriteLine(MessageType.Diagnostic);
 
 
-return;
+using var httpClient = new HttpClient(new SimulatedHttpMessageHandler()) { BaseAddress = new Uri("https://ai.example.com") };
+
+var client = new AiClient(httpClient);
+
 
 var stopwatch = Stopwatch.StartNew();
 
@@ -75,20 +78,20 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
-CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
 
 var progress = new Progress<int>(percent => $"Generating report... ({percent}%)".WriteLine(MessageType.Diagnostic));
 
-IAgent businessTeam = new CompositeAgent(new FinalcialAgent(), new RiskAgent());
-IAgent expertTeam = new CompositeAgent(new TechnicalAgent());
+IAgent businessTeam = new CompositeAgent(new FinalcialAgent(client), new RiskAgent(client));
+IAgent expertTeam = new CompositeAgent(new TechnicalAgent(client));
 
-var documents = Enumerable.Range(1, 100_000).Select(i => $"Zgłoszenie {i}. Reklamacja produktu. Opóźnienie dostawy.").ToArray();
+var documents = Enumerable.Range(1, 1_000).Select(i => $"Zgłoszenie {i}. Reklamacja produktu. Opóźnienie dostawy.").ToArray();
 
 IAgent customerFeedbackAgent = new CustomerFeedbackAgent(documents);
 
 IAgent agent = new CompositeAgent(businessTeam, expertTeam);
 
-Task<string> reportTask = reportAgent.GenerateAsync(prompt, customerFeedbackAgent, cts.Token, progress);
+Task<string> reportTask = reportAgent.GenerateAsync(prompt, agent, cts.Token, progress);
 
 Console.CancelKeyPress += (sender, e) =>
 {
