@@ -23,7 +23,8 @@ public class CustomerFeedbackAgent(string[] documents) : IAgent
 
         var options = new ParallelOptions
         {
-            MaxDegreeOfParallelism = 1 // Environment.ProcessorCount
+            CancellationToken = token,
+            MaxDegreeOfParallelism = 2 // Environment.ProcessorCount
         };
 
         Parallel.ForEach(documents, options, document =>

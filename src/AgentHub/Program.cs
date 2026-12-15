@@ -62,7 +62,7 @@ reportSender.ReportSent += (object sender, ReportSentEventArgs e) => $"Report se
 
 // Task sendTask = new Task(() => reportSender.Send(report, delivery, pipeline, TimeSpan.FromSeconds(4))); // Tworzy zadanie, ale go nie uruchamia
 
-CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
 
 var progress = new Progress<int>(percent => $"Generating report... ({percent}%)".WriteLine(MessageType.Diagnostic));
 
