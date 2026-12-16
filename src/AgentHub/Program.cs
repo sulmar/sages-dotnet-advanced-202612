@@ -4,7 +4,18 @@ using AgentHub.Agents;
 using AgentHub.Handlers;
 
 
-var memory = new Lazy<MemoryCache>(()=> new MemoryCache());
+ReportJob job1 = new ReportJob( Title: "a", Author: "b" );
+ReportJob job2 = new ReportJob( Title: "a", Author: "b" );
+
+if (job1 == job2)
+{
+    Console.WriteLine("Takie same");
+}
+
+Console.WriteLine(job1);
+
+
+var memory = new Lazy<MemoryCache>(() => new MemoryCache());
 
 // ...
 
