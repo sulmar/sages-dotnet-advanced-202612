@@ -5,6 +5,10 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgentHub", "src\AgentHub\AgentHub.csproj", "{509A2B57-336D-49F5-99D7-20795810A802}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgentOcrService", "src\AgentOcrService\AgentOcrService.csproj", "{CF858672-AA34-48A6-824D-18496C8B462F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,8 +31,23 @@ Global
 		{509A2B57-336D-49F5-99D7-20795810A802}.Release|x64.Build.0 = Release|Any CPU
 		{509A2B57-336D-49F5-99D7-20795810A802}.Release|x86.ActiveCfg = Release|Any CPU
 		{509A2B57-336D-49F5-99D7-20795810A802}.Release|x86.Build.0 = Release|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Debug|x64.Build.0 = Debug|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Debug|x86.Build.0 = Debug|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Release|x64.ActiveCfg = Release|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Release|x64.Build.0 = Release|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Release|x86.ActiveCfg = Release|Any CPU
+		{CF858672-AA34-48A6-824D-18496C8B462F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CF858672-AA34-48A6-824D-18496C8B462F} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

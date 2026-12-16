@@ -5,8 +5,11 @@ using System.Text;
 
 namespace AgentHub;
 
-public record ReportJob(string Title, string Author);
-        
+public record ReportJob(string Title, string Author)
+{
+    public bool IsDone { get; set; } 
+    public DateTime CreatedAt { get; init; } = DateTime.Now;
+}
 
 public class ReportQueue
 {
