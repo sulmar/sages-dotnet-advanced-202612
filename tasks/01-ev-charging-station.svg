@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>Stacja ładowania pojazdów elektrycznych – schemat poglądowy</title>
+
+  <!-- Tło -->
+  <rect x="0" y="0" width="800" height="420" fill="#ffffff"/>
+
+  <!-- Nagłówek -->
+  <text x="400" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Stacja ładowania pojazdów elektrycznych</text>
+
+  <!-- Kolejka oczekujących pojazdów -->
+  <text x="130" y="78" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">Kolejka oczekujących</text>
+  <rect x="40" y="90" width="180" height="290" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <g fill="#fde68a" stroke="#b45309" stroke-width="1.5">
+    <rect x="60" y="110" width="140" height="34" rx="8"/>
+    <rect x="60" y="154" width="140" height="34" rx="8"/>
+    <rect x="60" y="198" width="140" height="34" rx="8"/>
+    <rect x="60" y="242" width="140" height="34" rx="8"/>
+    <rect x="60" y="286" width="140" height="34" rx="8"/>
+    <rect x="60" y="330" width="140" height="34" rx="8"/>
+  </g>
+  <g font-size="13" fill="#1f2937" text-anchor="middle">
+    <text x="130" y="132">Pojazd 4</text>
+    <text x="130" y="176">Pojazd 5</text>
+    <text x="130" y="220">Pojazd 6</text>
+    <text x="130" y="264">Pojazd 7</text>
+    <text x="130" y="308">Pojazd 8</text>
+    <text x="130" y="352">Pojazd 9…10</text>
+  </g>
+
+  <!-- Strzałka wjazdu do stacji -->
+  <line x1="225" y1="235" x2="290" y2="235" stroke="#4b5563" stroke-width="3"/>
+  <polygon points="290,235 278,229 278,241" fill="#4b5563"/>
+
+  <!-- Stacja -->
+  <text x="535" y="78" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">Stanowiska ładowania (3)</text>
+  <rect x="300" y="90" width="470" height="290" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+
+  <!-- Stanowisko 1 -->
+  <g>
+    <rect x="320" y="110" width="130" height="250" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="385" y="134" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Stanowisko 1</text>
+    <!-- Ładowarka -->
+    <rect x="395" y="160" width="36" height="90" rx="6" fill="#2563eb"/>
+    <path d="M 413 250 Q 413 290 385 300" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <!-- Pojazd -->
+    <rect x="338" y="300" width="94" height="40" rx="10" fill="#34d399" stroke="#047857" stroke-width="1.5"/>
+    <text x="385" y="325" text-anchor="middle" font-size="12" fill="#064e3b">Pojazd 1</text>
+  </g>
+
+  <!-- Stanowisko 2 -->
+  <g>
+    <rect x="470" y="110" width="130" height="250" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="535" y="134" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Stanowisko 2</text>
+    <rect x="545" y="160" width="36" height="90" rx="6" fill="#2563eb"/>
+    <path d="M 563 250 Q 563 290 535 300" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <rect x="488" y="300" width="94" height="40" rx="10" fill="#34d399" stroke="#047857" stroke-width="1.5"/>
+    <text x="535" y="325" text-anchor="middle" font-size="12" fill="#064e3b">Pojazd 2</text>
+  </g>
+
+  <!-- Stanowisko 3 -->
+  <g>
+    <rect x="620" y="110" width="130" height="250" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="685" y="134" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Stanowisko 3</text>
+    <rect x="695" y="160" width="36" height="90" rx="6" fill="#2563eb"/>
+    <path d="M 713 250 Q 713 290 685 300" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <rect x="638" y="300" width="94" height="40" rx="10" fill="#34d399" stroke="#047857" stroke-width="1.5"/>
+    <text x="685" y="325" text-anchor="middle" font-size="12" fill="#064e3b">Pojazd 3</text>
+  </g>
+
+  <!-- Legenda -->
+  <g font-size="13" fill="#374151">
+    <rect x="40" y="394" width="14" height="14" rx="3" fill="#fde68a" stroke="#b45309"/>
+    <text x="62" y="406">Pojazd oczekujący</text>
+    <rect x="220" y="394" width="14" height="14" rx="3" fill="#34d399" stroke="#047857"/>
+    <text x="242" y="406">Pojazd w trakcie ładowania</text>
+    <rect x="450" y="394" width="14" height="14" rx="3" fill="#2563eb"/>
+    <text x="472" y="406">Ładowarka</text>
+  </g>
+</svg>
