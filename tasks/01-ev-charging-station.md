@@ -6,6 +6,10 @@ Utwórz aplikację konsolową w języku C#, która symuluje działanie stacji ł
 
 Stacja posiada ograniczoną liczbę stanowisk ładowania. Jeżeli wszystkie stanowiska są zajęte, kolejne pojazdy muszą oczekiwać na zwolnienie jednego z nich. Po zakończeniu ładowania stanowisko staje się dostępne dla następnego pojazdu.
 
+![Stacja ładowania pojazdów elektrycznych – schemat poglądowy](01-ev-charging-station.svg)
+
+*Rys. 1. Schemat poglądowy stacji ładowania: kolejka pojazdów oczekujących oraz trzy stanowiska ładowania.*
+
 ## Wymagania funkcjonalne
 
 - Stacja posiada 3 stanowiska ładowania.
