@@ -2,6 +2,7 @@
 
 public class FinalcialAgent(IAiClient client) : IAgent
 {
+    [AgentTool("generate_report", "Generuje raport dla podanego tematu")]
     public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
         "Financial report started.".WriteLine(MessageType.Started);

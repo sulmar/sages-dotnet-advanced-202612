@@ -6,7 +6,7 @@ using System.Text;
 
 namespace AgentHub;
 
-internal class AgentDiscovery
+public static class AgentDiscovery
 {
     public static List<Type> Discover<T>(Assembly assembly) => 
         assembly.GetTypes()

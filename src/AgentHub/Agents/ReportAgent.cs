@@ -4,6 +4,7 @@ using System.Text;
 
 namespace AgentHub.Agents;
 
+
 public class ReportAgent
 {
     public string Generate(string prompt)
@@ -17,6 +18,7 @@ public class ReportAgent
         return "Rekomendujemy pilotażowe wdrożenie asystenta AI w dziale obsługi klienta.";
     }
 
+    [AgentTool("generate_report", "Generuje raport dla podanego tematu")]
     public async Task<string> GenerateAsync(string prompt, IAgent agent, CancellationToken token = default, IProgress<int>? progress = null)
     {               
         var analysis = await agent.GenerateAsync(prompt, token);

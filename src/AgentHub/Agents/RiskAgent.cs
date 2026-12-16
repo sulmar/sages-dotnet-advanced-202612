@@ -2,6 +2,7 @@
 
 public class RiskAgent(IAiClient client) : IAgent
 {
+    [AgentTool("generate_report", "Generuje raport dla podanego tematu")]
     public async Task<string> GenerateAsync(string prompt, CancellationToken token)
     {
         "Risk analysis started.".WriteLine(MessageType.Started);

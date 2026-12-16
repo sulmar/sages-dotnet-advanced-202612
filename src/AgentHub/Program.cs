@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using AgentHub;
 using AgentHub.Agents;
 using AgentHub.Handlers;
@@ -20,6 +21,15 @@ IAiClient client = new CacheAiClient(new AiClient(httpClient));
 var agents = AgentDiscovery
         .Discover<IAgent>(typeof(Program).Assembly) // // Automatyczne wyszukiwanie agentów
         .Select(type => (IAgent)Activator.CreateInstance(type, client)!).ToArray(); // Dynamiczne tworzenie instancji
+
+var tools = agents.SelectMany(AgentToolDiscovery.Discover).ToList(); // Wyszukiwanie metod
+
+
+var tool = tools.First();
+
+
+var result = await AgentToolInvoker.InvokeAsync(tool, "Hello World!");
+
 
 IAgent team = new CompositeAgent(agents);
 
