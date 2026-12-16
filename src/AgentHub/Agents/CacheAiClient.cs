@@ -2,6 +2,7 @@
 
 namespace AgentHub.Agents;
 
+// Dekorator/Proxy
 public class CacheAiClient(IAiClient inner) : IAiClient
 {
     private readonly ConcurrentDictionary<string, string> _cache = new();
