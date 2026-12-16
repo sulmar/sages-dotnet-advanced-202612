@@ -93,6 +93,15 @@ IAgent customerFeedbackAgent = new CustomerFeedbackAgent(documents);
 
 IAgent agent = new CompositeAgent(businessTeam, expertTeam);
 
+Console.CancelKeyPress += (sender, e) =>
+{
+    e.Cancel = true; // Zapobiega zamknięciu aplikacji po naciśnięciu Ctrl+C
+    cts.Cancel();
+};
+
+var scheduler = new ReportScheduler(agent, TimeSpan.FromSeconds(5));
+await scheduler.RunAsync(prompt, cts.Token);
+
 // Kompozycja łańcucha odpowiedzialności
 var handler = new ValidationHandler();
 
@@ -102,11 +111,6 @@ handler
 
 Task<string> reportTask = handler.HandleAsync(prompt, cts.Token);
 
-Console.CancelKeyPress += (sender, e) =>
-{
-    e.Cancel = true; // Zapobiega zamknięciu aplikacji po naciśnięciu Ctrl+C
-    cts.Cancel();
-};
 
 
 try
