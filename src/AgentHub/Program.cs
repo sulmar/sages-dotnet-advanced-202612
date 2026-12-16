@@ -3,6 +3,28 @@ using AgentHub;
 using AgentHub.Agents;
 using AgentHub.Handlers;
 
+using var httpClient = new HttpClient(new SimulatedHttpMessageHandler()) { BaseAddress = new Uri("https://ai.example.com") };
+
+IAiClient client = new CacheAiClient(new AiClient(httpClient));
+
+
+// Ręczne tworzenie agentów
+//IAgent[] agents =
+//[
+//    new FinalcialAgent(client),
+//    new RiskAgent(client),
+//    new TechnicalAgent(client)
+//];
+
+
+var agents = AgentDiscovery
+        .Discover<IAgent>(typeof(Program).Assembly) // // Automatyczne wyszukiwanie agentów
+        .Select(type => (IAgent)Activator.CreateInstance(type, client)!).ToArray(); // Dynamiczne tworzenie instancji
+
+IAgent team = new CompositeAgent(agents);
+
+return;
+
 
 ReportJob job1 = new ReportJob( Title: "a", Author: "b" );
 ReportJob job2 = new ReportJob( Title: "a", Author: "b" );
@@ -38,9 +60,6 @@ var results = await Task.WhenAll(
 $"Budget balance {budget.Balance} after {results.Count(r => r == true)} accepted reservations: ".WriteLine(MessageType.Diagnostic);
 
 
-using var httpClient = new HttpClient(new SimulatedHttpMessageHandler()) { BaseAddress = new Uri("https://ai.example.com") };
-
-IAiClient client = new CacheAiClient(new AiClient(httpClient));
 
 
 var stopwatch = Stopwatch.StartNew();
