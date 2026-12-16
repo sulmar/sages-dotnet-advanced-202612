@@ -4,7 +4,7 @@ namespace AgentHub;
 
 public class ReportScheduler(IAgent agent, TimeSpan interval)
 {
-    private readonly PeriodicTimer timer = new PeriodicTimer(interval);
+    private readonly PeriodicTimer timer = new PeriodicTimer(interval); // .NET 6
     
     public async Task RunAsync(string prompt, CancellationToken token)
     {

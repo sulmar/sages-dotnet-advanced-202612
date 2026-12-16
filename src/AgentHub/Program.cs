@@ -1,8 +1,18 @@
 using System.Diagnostics;
-using System.Net.Http.Headers;
 using AgentHub;
 using AgentHub.Agents;
 using AgentHub.Handlers;
+
+
+var memory = new Lazy<MemoryCache>(()=> new MemoryCache());
+
+// ...
+
+Console.WriteLine("Started");
+
+
+var profile = memory.Value.Search("Preferencje klienta");
+
 
 //ConsoleExtensions.Legend();
 
@@ -19,7 +29,7 @@ $"Budget balance {budget.Balance} after {results.Count(r => r == true)} accepted
 
 using var httpClient = new HttpClient(new SimulatedHttpMessageHandler()) { BaseAddress = new Uri("https://ai.example.com") };
 
-var client = new AiClient(httpClient);
+IAiClient client = new CacheAiClient(new AiClient(httpClient));
 
 
 var stopwatch = Stopwatch.StartNew();

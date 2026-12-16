@@ -1,6 +1,6 @@
 ﻿namespace AgentHub.Agents;
 
-public class AiClient(HttpClient httpClient)
+public class AiClient(HttpClient httpClient) : IAiClient
 {
     private readonly SemaphoreSlim _semaphore = new SemaphoreSlim(2, 2);
 
