@@ -16,16 +16,38 @@ services.AddHttpClient<IAiClient, AiClient>(client =>
 
 services.AddTransient<SimulatedHttpMessageHandler>();
 
-// services.AddSingleton<IAiClient>(sp => new CacheAiClient(sp.GetRequiredService<AiClient>()));
-
 // Scrutor
+// services.AddSingleton<IAiClient>(sp => new CacheAiClient(sp.GetRequiredService<AiClient>()));
 services.Decorate<IAiClient, CacheAiClient>();
 
+services.AddScoped<AgentSession>();
 
 using var provider = services.BuildServiceProvider();
 
 
 IAiClient client = provider.GetRequiredService<IAiClient>();
+
+
+// Cykl życia usług
+
+using( var scope1 = provider.CreateScope())
+using (var scope2 = provider.CreateScope())
+{
+    var session1 = scope1.ServiceProvider.GetRequiredService<AgentSession>();
+    var session2 = scope2.ServiceProvider.GetRequiredService<AgentSession>();
+
+    $"Session1 {session1.Id}".WriteLine(MessageType.Diagnostic);
+    $"Session2 {session2.Id}".WriteLine(MessageType.Diagnostic);
+
+    
+    // if (session1.Equals(session2)) // uwaga: zla praktyka - ktos moze przeciazyc metode Equals
+    if (Object.ReferenceEquals(session1, session2))
+    {
+        "Same instance".WriteLine(MessageType.Diagnostic);
+    }
+}
+
+
 
 
 // Ręczne tworzenie agentów
