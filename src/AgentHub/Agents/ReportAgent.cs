@@ -5,8 +5,15 @@ using System.Text;
 namespace AgentHub.Agents;
 
 
-public class ReportAgent
+public class ReportAgent(TimeProvider timeProvider)
 {
+
+
+    public ReportAgent() : this(TimeProvider.System)
+    {
+        
+    }
+
     public string Generate(string prompt)
     {
         $"Generating report for prompt: {prompt}".WriteLine(MessageType.Started);
@@ -32,9 +39,9 @@ public class ReportAgent
             //    throw new OperationCanceledException();
             //}
 
-            token.ThrowIfCancellationRequested();
+//            token.ThrowIfCancellationRequested();
 
-            await Task.Delay(TimeSpan.FromSeconds(3), token);
+            await Task.Delay(TimeSpan.FromSeconds(3), timeProvider, token);
            
             progress?.Report(percent);
         }
