@@ -9,14 +9,18 @@ using Microsoft.Extensions.DependencyInjection;
 var services = new ServiceCollection();
 
 // dotnet add package Microsoft.Extensions.Http
-services.AddHttpClient<AiClient>(client =>
+services.AddHttpClient<IAiClient, AiClient>(client =>
 {
     client.BaseAddress = new Uri("https://ai.example.com");
 }).ConfigurePrimaryHttpMessageHandler<SimulatedHttpMessageHandler>();
 
 services.AddTransient<SimulatedHttpMessageHandler>();
 
-services.AddSingleton<IAiClient>(sp => new CacheAiClient(sp.GetRequiredService<AiClient>()));
+// services.AddSingleton<IAiClient>(sp => new CacheAiClient(sp.GetRequiredService<AiClient>()));
+
+// Scrutor
+services.Decorate<IAiClient, CacheAiClient>();
+
 
 using var provider = services.BuildServiceProvider();
 
