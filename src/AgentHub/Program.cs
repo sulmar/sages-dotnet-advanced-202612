@@ -3,10 +3,25 @@ using System.Reflection;
 using AgentHub;
 using AgentHub.Agents;
 using AgentHub.Handlers;
+using Microsoft.Extensions.DependencyInjection;
 
-using var httpClient = new HttpClient(new SimulatedHttpMessageHandler()) { BaseAddress = new Uri("https://ai.example.com") };
+// dotnet add package Microsoft.Extensions.DependencyInjection
+var services = new ServiceCollection();
 
-IAiClient client = new CacheAiClient(new AiClient(httpClient));
+// dotnet add package Microsoft.Extensions.Http
+services.AddHttpClient<AiClient>(client =>
+{
+    client.BaseAddress = new Uri("https://ai.example.com");
+}).ConfigurePrimaryHttpMessageHandler<SimulatedHttpMessageHandler>();
+
+services.AddTransient<SimulatedHttpMessageHandler>();
+
+services.AddSingleton<IAiClient>(sp => new CacheAiClient(sp.GetRequiredService<AiClient>()));
+
+using var provider = services.BuildServiceProvider();
+
+
+IAiClient client = provider.GetRequiredService<IAiClient>();
 
 
 // Ręczne tworzenie agentów
@@ -33,11 +48,10 @@ var result = await AgentToolInvoker.InvokeAsync(tool, "Hello World!");
 
 IAgent team = new CompositeAgent(agents);
 
-return;
 
 
-ReportJob job1 = new ReportJob( Title: "a", Author: "b" );
-ReportJob job2 = new ReportJob( Title: "a", Author: "b" );
+ReportJob job1 = new ReportJob(Title: "a", Author: "b");
+ReportJob job2 = new ReportJob(Title: "a", Author: "b");
 
 if (job1 == job2)
 {

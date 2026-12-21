@@ -65,14 +65,11 @@ public class ReportAgentTests
 
     [Fact]
     public async Task GenerateAsync_WhenAgentFails_ShouldThrowException()
-    {
-        // Arrange
+    {        
         var sut = new ReportAgent();  // sut = System Under Control      
-
-        // Act
+     
         var task = sut.GenerateAsync("a", new FailingFakeAgent());
 
-        // Assert
         await Assert.ThrowsAnyAsync<HttpRequestException>(() => task);
     }
 
