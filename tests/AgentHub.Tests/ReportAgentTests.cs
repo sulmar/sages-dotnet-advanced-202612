@@ -1,12 +1,20 @@
 ﻿using AgentHub.Agents;
 using Microsoft.Extensions.Time.Testing;
-using System.Reflection;
-using static AgentHub.Tests.ReportAgentTests;
 
 namespace AgentHub.Tests;
 
 public class ReportAgentTests
 {
+    private readonly FakeTimeProvider timeProvider;
+    private readonly ReportAgent sut;
+    private readonly FakeAgent agent;
+
+    public ReportAgentTests()
+    {
+        timeProvider = new FakeTimeProvider();
+        sut = new ReportAgent(timeProvider);  // sut = System Under Control
+        agent = new FakeAgent();
+    }
 
     public class FakeAgent : IAgent
     {
@@ -29,12 +37,8 @@ public class ReportAgentTests
     {
         // Arrange
 
-        // dotnet add package Microsoft.Extensions.TimeProvider.Testing
-        var timeProvider = new FakeTimeProvider();
-
-        var sut = new ReportAgent(timeProvider);  // sut = System Under Control
-        var prompt = "Wdrożenie AI";
-        var agent = new FakeAgent();
+        // dotnet add package Microsoft.Extensions.TimeProvider.Testing               
+        var prompt = "Wdrożenie AI";        
 
         // Act
         var task = sut.GenerateAsync(prompt, agent);
@@ -63,12 +67,10 @@ public class ReportAgentTests
     public async Task GenerateAsync_WhenAgentFails_ShouldThrowException()
     {
         // Arrange
-        var sut = new ReportAgent();  // sut = System Under Control
-        var prompt = "Wdrożenie AI";
-        var agent = new FailingFakeAgent();
+        var sut = new ReportAgent();  // sut = System Under Control      
 
         // Act
-        var task = sut.GenerateAsync(prompt, agent);
+        var task = sut.GenerateAsync("a", new FailingFakeAgent());
 
         // Assert
         await Assert.ThrowsAnyAsync<HttpRequestException>(() => task);
@@ -78,16 +80,11 @@ public class ReportAgentTests
     [Fact]
     public async Task GenerateAsync_WhenCancelled_ShouldThrowOperationCancelledException()
     {
-        // Arrange
-        var timeProvider = new FakeTimeProvider();
-        var sut = new ReportAgent(timeProvider);  // sut = System Under Control
-        var prompt = "Wdrożenie AI";
-        var agent = new FakeAgent();
-
+        // Arrange                                
         using var cts = new CancellationTokenSource();
 
         // Act
-        var task = sut.GenerateAsync(prompt, agent, cts.Token);
+        var task = sut.GenerateAsync("a", agent, cts.Token);
                 
         for (int percent = 0; percent <= 100; percent += 20)
         {
@@ -113,24 +110,17 @@ public class ReportAgentTests
     public class FakeProgress<T> : IProgress<T>
     {
         public List<T> Values { get; } = [];
-        public void Report(T value)
-        {
-            Values.Add(value);
-        }
+        public void Report(T value) => Values.Add(value);
     }
 
     [Fact]
     public async Task GenerateAsync_WhenCalled_ShouldReportProgress()
     {
-        // Arrange
-        var timeProvider = new FakeTimeProvider();        
-        var sut = new ReportAgent(timeProvider);
-        var prompt = "Wdrożenie AI";
-        var agent = new FakeAgent();
+        // Arrange                                
         var progress = new FakeProgress<int>();
 
         // Act
-        var task = sut.GenerateAsync(prompt, agent, progress: progress);
+        var task = sut.GenerateAsync("a", agent, progress: progress);
 
         for (int percent = 0; percent <= 100; percent += 20)
         {
