@@ -1,4 +1,4 @@
-# Refleksja (Reflection) w C# i .NET
+# 00. Wprowadzenie: refleksja w C# i .NET
 
 Refleksja (`System.Reflection`) pozwala programowi odczytywać metadane typów, składowych i zestawów (assembly) oraz dynamicznie tworzyć obiekty i wywoływać metody w czasie działania aplikacji, bez znajomości tych typów podczas kompilacji.
 

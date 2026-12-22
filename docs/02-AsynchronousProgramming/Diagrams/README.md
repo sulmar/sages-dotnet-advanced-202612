@@ -1,0 +1,26 @@
+# AgentHub — diagramy asynchroniczności
+
+Diagramy SVG, lekcje 01–12. Czasy modelowe. Niebieski: operacja, zielony: dodatkowa praca lub sukces, czerwony: błąd, pomarańczowy: anulowanie lub timeout.
+
+- [01a-synchronous](01a-synchronous.svg)
+- [01b-asynchronous](01b-asynchronous.svg)
+- [01c-concurrent](01c-concurrent.svg)
+- [02a-generate-report](02a-generate-report.svg)
+- [02b-generate-report](02b-generate-report.svg)
+- [03a-without-progress](03a-without-progress.svg)
+- [03b-with-progress](03b-with-progress.svg)
+- [04a-sequential-agents](04a-sequential-agents.svg)
+- [04b-concurrent-agents](04b-concurrent-agents.svg)
+- [05a-fastest-response](05a-fastest-response.svg)
+- [05b-first-failure](05b-first-failure.svg)
+- [06a-cancellation](06a-cancellation.svg)
+- [07a-strict-results](07a-strict-results.svg)
+- [07b-partial-results](07b-partial-results.svg)
+- [08a-timeout](08a-timeout.svg)
+- [09a-completion-order](09a-completion-order.svg)
+- [10-iterators](10-iterators.svg)
+- [11a-buffered](11a-buffered.svg)
+- [11b-streaming](11b-streaming.svg)
+- [11c-await-foreach](11c-await-foreach.svg)
+- [12a-sequential-callbacks](12a-sequential-callbacks.svg)
+- [12b-concurrent-callbacks](12b-concurrent-callbacks.svg)
